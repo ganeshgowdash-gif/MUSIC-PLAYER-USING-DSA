@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a12">
+  <meta name="description" content="SmartTune is a DSA hackathon music playlist manager built around a doubly linked list.">
+  <title>SmartTune — Playlist Manager</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-route="home" aria-label="SmartTune home">
+        <span class="brand-mark">S</span><span>smart<span class="brand-accent">tune</span></span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-route="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-route="library"><span>▤</span> Music library</button>
+        <button class="nav-link" data-route="playlists"><span>▧</span> Playlists</button>
+        <button class="nav-link" data-route="favorites"><span>♡</span> Favourites</button>
+        <button class="nav-link" data-route="recent"><span>◷</span> Recently played</button>
+        <button class="nav-link" data-route="queue"><span>≡</span> Up next <span id="queue-count" class="nav-count">0</span></button>
+      </nav>
+      <div class="sidebar-label playlist-label">YOUR PLAYLISTS <button class="tiny-add" data-action="create-playlist" aria-label="Create playlist">+</button></div>
+      <nav id="sidebar-playlists" class="playlist-nav" aria-label="Your playlists"></nav>
+      <div class="sidebar-bottom">
+        <div class="demo-badge"><span class="status-dot"></span><span><b>Local demo</b><small>Saved on this device only</small></span></div>
+        <button class="nav-link" data-route="stats"><span>◫</span> Statistics</button>
+        <button class="nav-link" data-route="visualizer"><span>⌘</span> DSA visualizer</button>
+        <button class="nav-link" data-action="undo"><span>↶</span> Undo delete</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span class="eyebrow">YOUR MUSIC, YOUR STRUCTURE</span><h1 id="page-title">Good evening</h1></div>
+        <div class="topbar-actions">
+          <label class="global-search"><span>⌕</span><input id="global-search" type="search" placeholder="Find a song..." aria-label="Search songs"></label>
+          <button class="avatar" title="Guest mode — local demo">G</button>
+        </div>
+      </header>
+      <section id="page-content" class="page-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <section class="player-dock" aria-label="Music player">
+    <div class="player-main">
+      <div class="now-playing">
+        <div id="player-art" class="cover cover-small cover-empty"><span>♫</span></div>
+        <div class="now-meta"><strong id="now-title">Choose a song</strong><span id="now-artist">Your playlist is waiting</span></div>
+        <button id="player-favorite" class="icon-button favorite-button" data-action="toggle-current-favorite" aria-label="Add to favourites">♡</button>
+      </div>
+      <div class="transport">
+        <div class="control-row">
+          <button class="icon-button" data-action="shuffle" aria-label="Shuffle">⤨</button>
+          <button class="icon-button" data-action="previous" aria-label="Previous song">⏮</button>
+          <button id="play-toggle" class="play-button" data-action="toggle-play" aria-label="Play or pause">▶</button>
+          <button class="icon-button" data-action="next" aria-label="Next song">⏭</button>
+          <button id="repeat-button" class="icon-button" data-action="repeat" aria-label="Repeat off">↻<i class="repeat-dot"></i></button>
+        </div>
+        <div class="seek-row"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="duration">0:00</span></div>
+        <div id="playback-message" class="playback-message" role="status">Pick a track to begin.</div>
+      </div>
+      <div class="volume-area"><span>♫</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volume"><button class="icon-button" data-route="queue" title="View queue">☷</button></div>
+    </div>
+    <div class="video-dock">
+      <div class="video-heading"><span class="live-dot"></span> YOUTUBE PLAYER <span id="video-label">Ready when you are</span></div>
+      <div id="youtube-player" class="youtube-frame"></div>
+      <a id="youtube-fallback" class="youtube-fallback" target="_blank" rel="noopener noreferrer" hidden>Open this song on YouTube ↗</a>
+    </div>
+  </section>
+  <audio id="audio-player" preload="metadata"></audio>
+  <script>
+    window.onYouTubeIframeAPIReady = function () {
+      if (typeof window.installPlayerApi === 'function') window.installPlayerApi();
+    };
+  </script>
+  <script src="./script.js"></script>
+  <script async src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
